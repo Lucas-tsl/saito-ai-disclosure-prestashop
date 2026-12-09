@@ -63,8 +63,12 @@
 	transform: none;
 }
 
+/* Les thèmes zooment souvent « toutes les img » du cadre au survol : l'icône
+   de l'étiquette ne doit pas suivre. */
 .saito-ai-disclosure-image-label .saito-ai-disclosure-icon {
 	height: var(--saito-ai-disclosure-image-icon-size, 20px);
+	transform: none !important;
+	transition: none !important;
 }
 
 /* Icône seule sur une image : pas de fond, l'icône a déjà le sien. */

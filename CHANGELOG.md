@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3]
+
+### Corrigé
+- L'icône de l'étiquette d'image grossissait avec le zoom au survol du thème (règle du type `.product-img:hover img { transform: scale(1.8); }`) : elle ignore maintenant les transformations.
+
+### Vérifié
+- PrestaShop 8.2.7 : au survol, la photo zoome et l'étiquette reste à sa taille.
+
 ## [0.1.2]
 
 ### Corrigé
