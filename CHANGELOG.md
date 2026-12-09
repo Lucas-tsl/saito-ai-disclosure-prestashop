@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.2]
+
+### Corrigé
+- Étiquettes d'images déformées par les règles du thème sur le conteneur de l'image (par exemple `.rc > * { width: 100%; height: 100%; }`) : l'étiquette s'étirait sur toute l'image et l'assombrissait. Sa taille et sa position sont maintenant rétablies par un sélecteur plus fort.
+- Étiquette placée hors de l'image quand le thème force `position: static` sur le conteneur (carrousel mobile) : le conteneur passe alors en `position: relative`.
+
+### Vérifié
+- PrestaShop 8.2.7, fiche produit à deux images (carrousel slick) : étiquettes à 8 px du coin bas-gauche de chaque image en desktop et en mobile, taille des images inchangée, sans erreur JavaScript.
+
 ## [0.1.1]
 
 ### Corrigé

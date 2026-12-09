@@ -97,6 +97,12 @@
         }
         label.setAttribute('data-saitoaid-image', String(id));
         box.classList.add(BOX_CLASS);
+        // Certains thèmes forcent « position: static » sur ce conteneur avec un
+        // sélecteur plus fort que le nôtre (carrousel mobile, par exemple) :
+        // l'étiquette partirait alors se placer ailleurs dans la page.
+        if (window.getComputedStyle(box).position === 'static') {
+            box.style.position = 'relative';
+        }
         box.appendChild(label);
     }
 
