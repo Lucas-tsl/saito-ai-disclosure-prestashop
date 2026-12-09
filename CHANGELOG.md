@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1]
+
+### Corrigé
+- Les étiquettes sur les images produit ne s'affichaient jamais quand le thème charge le JavaScript en bas de page (cas de PrestaShop 8 par défaut). `front.js` cherchait les données d'étiquettes dès son exécution, alors qu'elles sont imprimées plus loin par `displayBeforeBodyClosingTag`. Elles sont maintenant lues une fois la page analysée.
+
+### Vérifié
+- PrestaShop 8.2.7 (PHP 8.1), thème personnalisé avec cache CCC : étiquette posée sur l'image signalée en desktop et en mobile, sans erreur JavaScript ; mention texte et JSON-LD inchangés.
+
 ## [0.1.0]
 
 Première version : portage du plugin WordPress Saito AI Disclosure 0.2.0.
