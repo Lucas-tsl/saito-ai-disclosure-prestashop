@@ -12,18 +12,11 @@
 (function () {
     'use strict';
 
-    var source = document.getElementById('saito-ai-disclosure-images');
-    if (!source) {
-        return;
-    }
-    var data;
-    try {
-        data = JSON.parse(source.textContent);
-    } catch (e) {
-        return;
-    }
-    var labels = (data && data.labels) || {};
-    var minWidth = (data && data.minWidth) || 0;
+    // Les données sont imprimées par displayBeforeBodyClosingTag, après le
+    // JavaScript du thème : elles ne sont lues qu'une fois la page analysée,
+    // dans start().
+    var labels = {};
+    var minWidth = 0;
     var LABEL_CLASS = 'saito-ai-disclosure-image-label';
     var BOX_CLASS = 'saito-ai-disclosure-has-label';
 
@@ -126,7 +119,26 @@
         });
     }
 
+    function readData() {
+        var source = document.getElementById('saito-ai-disclosure-images');
+        if (!source) {
+            return false;
+        }
+        var data;
+        try {
+            data = JSON.parse(source.textContent);
+        } catch (e) {
+            return false;
+        }
+        labels = (data && data.labels) || {};
+        minWidth = (data && data.minWidth) || 0;
+        return true;
+    }
+
     function start() {
+        if (!readData()) {
+            return;
+        }
         applyAll();
         if (window.MutationObserver) {
             new MutationObserver(function (mutations) {
