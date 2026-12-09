@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 7.1 : minimum de PrestaShop 1.7.6 ; 7.3 : version de physiomins.com ;
+        # 8.1 à 8.3 : PrestaShop 8 et 9.
+        php: ['7.1', '7.3', '7.4', '8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: php -l sur tous les fichiers PHP
+        run: find saitoaidisclosure tests -name "*.php" -print0 | xargs -0 -n1 php -l
+      - name: Tests sans PrestaShop
+        run: php tests/test-module.php
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntaxe JS
+        run: find saitoaidisclosure -name "*.js" -print0 | xargs -0 -n1 node --check
+
+  version-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: saitoaidisclosure.php et config.xml synchronisés
+        run: ./scripts/check-version-sync.sh
+
+  zip:
+    runs-on: ubuntu-latest
+    needs: [php, js, version-sync]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip installable
+        run: ./scripts/build-zip.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saitoaidisclosure
+          path: build/*.zip

@@ -1,0 +1,51 @@
+/* Saito AI Disclosure : page de configuration. */
+
+.saitoaid-mentions td {
+	vertical-align: top !important;
+}
+
+.saitoaid-mentions input[type="text"] {
+	width: 100%;
+	min-width: 160px;
+}
+
+.saitoaid-lang {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin-bottom: 4px;
+}
+
+.saitoaid-lang-iso {
+	flex: none;
+	width: 24px;
+	color: #6c868e;
+	font-size: 11px;
+	text-transform: uppercase;
+}
+
+.saitoaid-icon-url {
+	margin-top: 4px;
+}
+
+.saitoaid-icon-preview {
+	display: block;
+	height: 24px;
+	width: auto;
+	margin-top: 6px;
+}
+
+.saitoaid-icon-preview[hidden],
+.saitoaid-icon-url[hidden],
+.saitoaid-custom-colors[hidden] {
+	display: none;
+}
+
+.saitoaid-small {
+	display: inline-block !important;
+	width: 80px !important;
+}
+
+.saitoaid-custom-colors {
+	margin-top: 8px;
+}
