@@ -4,6 +4,9 @@ Module PrestaShop de la famille Saito : signale aux visiteurs les textes et imag
 
 Compatible PrestaShop 1.7.6 à 8.x, PHP 7.1 à 8.3.
 
+📖 **Documentation, captures et téléchargement : [lucas-troteseil.fr/saito/saito-ai-disclosure](https://lucas-troteseil.fr/saito/saito-ai-disclosure)**  
+📝 Article : [Signaler les contenus générés par IA : ce que dit l'article 50 de l'AI Act](https://lucas-troteseil.fr/blog/mention-ia-article-50-ai-act-saito-ai-disclosure)
+
 ## Fonctionnalités
 
 - **Mentions réglables** (Modules > Saito AI Disclosure > Configurer) : « Contenu généré par IA », « Rédigé avec l'aide de l'IA », « Image générée par IA », « Visuel modifié par IA »… Texte par langue de la boutique, affichage texte, icône ou les deux.
