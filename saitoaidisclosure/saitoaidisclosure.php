@@ -71,7 +71,7 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
     {
         $this->name = 'saitoaidisclosure';
         $this->tab = 'front_office_features';
-        $this->version = '0.2.1';
+        $this->version = '0.2.2';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -160,6 +160,13 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
         $hub = saito_hub();
 
         return $hub::backOfficeHeader();
+    }
+
+    public function hookActionAdminMenuTabsModifier($params)
+    {
+        // Configuration du module : le menu Saito reste ouvert.
+        $hub = saito_hub();
+        $hub::menuTabs($params['tabs']);
     }
 
     public function enable($force_all = false)

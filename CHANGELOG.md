@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.2]
+
+### Corrigé
+- Le menu **Saito** reste ouvert sur la configuration d'un module Saito, avec l'onglet du module actif (avant, le back-office ouvrait le menu Modules).
+- Logo du menu aligné sur les icônes natives (même boîte, même hauteur de ligne). Saito Hub 1.0.2.
+
+### Licence
+- Le menu Saito embarqué (`saitohub/`, contrôleurs `AdminSaito*`) est sous licence MIT (`saitohub/LICENSE`), le reste du module reste sous GPL-2.0.
+
+### Mise à jour
+- Script `upgrade/upgrade-0.2.2.php` (hook `actionAdminMenuTabsModifier`).
+
 ## [0.2.1]
 
 ### Modifié

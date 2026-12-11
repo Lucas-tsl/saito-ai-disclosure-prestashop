@@ -2,7 +2,7 @@
 <module>
     <name>saitoaidisclosure</name>
     <displayName><![CDATA[Saito AI Disclosure]]></displayName>
-    <version><![CDATA[0.2.1]]></version>
+    <version><![CDATA[0.2.2]]></version>
     <description><![CDATA[Signalez les textes et images générés ou modifiés par intelligence artificielle : mentions réglables, choix par produit, page CMS, catégorie ou image, icônes officielles de l'UE, JSON-LD et registre IA.]]></description>
     <author><![CDATA[Troteseil Lucas]]></author>
     <tab><![CDATA[front_office_features]]></tab>
