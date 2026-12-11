@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0]
+
+### Ajouté
+- Menu **Personnaliser > Saito** du back-office, commun aux modules Saito pour PrestaShop (comme le menu Saito des plugins WordPress) : tableau de bord des modules Saito, onglet **Saito AI Disclosure** vers la configuration, **Registre IA**, documentation. Embarqué dans `saitohub/` (Saito Hub 1.0.0).
+
+### Modifié
+- Le Registre IA passe de Catalogue > Registre IA à **Personnaliser > Saito > Registre IA**.
+- Si Saito AI Disclosure porte le menu et qu'on le désinstalle ou le désactive, un autre module Saito installé le reprend.
+
+### Mise à jour
+- Depuis 0.1.x : script `upgrade/upgrade-0.2.0.php` (déplace le Registre IA), réglages et mentions inchangés.
+
 ## [0.1.3]
 
 ### Corrigé

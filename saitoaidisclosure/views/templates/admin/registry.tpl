@@ -1,5 +1,5 @@
 {*
- * Saito AI Disclosure : Catalogue > Registre IA.
+ * Saito AI Disclosure : Personnaliser > Saito > Registre IA.
  *
  * @author    Troteseil Lucas
  * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later

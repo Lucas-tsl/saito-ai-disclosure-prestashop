@@ -210,19 +210,66 @@ namespace {
 
         public function registerHook($hook)
         {
+            $GLOBALS['saitoaid_hooks'][] = $hook;
+
             return true;
+        }
+
+        public function isRegisteredInHook($hook)
+        {
+            return in_array($hook, isset($GLOBALS['saitoaid_hooks']) ? $GLOBALS['saitoaid_hooks'] : [], true);
+        }
+
+        public static function isInstalled($name)
+        {
+            return false;
         }
     }
 
+    /** Onglets du back-office : enregistrés en mémoire (menu Saito). */
     class Tab
     {
+        public static $tabs = [];
+        public $id;
+        public $class_name;
+        public $module;
+        public $id_parent;
+        public $active;
+        public $icon;
+        public $name;
+
+        public function __construct($id = null)
+        {
+            if ($id && isset(self::$tabs[$id])) {
+                foreach (self::$tabs[$id] as $k => $v) {
+                    $this->$k = $v;
+                }
+            }
+        }
+
         public static function getIdFromClassName($name)
         {
-            return 1;
+            foreach (self::$tabs as $id => $tab) {
+                if ($tab['class_name'] === $name) {
+                    return $id;
+                }
+            }
+
+            return in_array($name, ['IMPROVE', 'AdminCatalog'], true) ? 1 : 0;
+        }
+
+        public function save()
+        {
+            $this->id = $this->id ?: count(self::$tabs) + 10;
+            self::$tabs[$this->id] = get_object_vars($this);
+
+            return true;
         }
 
         public function delete()
         {
+            unset(self::$tabs[$this->id]);
+
             return true;
         }
     }
@@ -374,6 +421,9 @@ namespace {
 
         public function executeS($sql)
         {
+            if (false !== strpos($sql, 'tab`')) {
+                return []; // Ordre du menu Saito : sans objet ici.
+            }
             return $this->select($sql);
         }
 
@@ -499,6 +549,15 @@ namespace {
 
     $module = new SaitoAiDisclosure();
     check('install()', true === $module->install());
+    $tabs = [];
+    foreach (Tab::$tabs as $tab) {
+        $tabs[$tab['class_name']] = $tab['id_parent'];
+    }
+    ksort($tabs);
+    $menu = Tab::getIdFromClassName('AdminSaito');
+    check('menu Saito : onglets créés', ['AdminSaito', 'AdminSaitoAiDisclosure', 'AdminSaitoAiDisclosureRegistry', 'AdminSaitoDashboard', 'AdminSaitoDocs'] === array_keys($tabs));
+    check('menu Saito : Registre IA sous Saito', $menu > 0 && $menu === $tabs['AdminSaitoAiDisclosureRegistry']);
+    check('menu Saito : logo (displayBackOfficeHeader)', $module->isRegisteredInHook('displayBackOfficeHeader'));
     $settings = $module->getSettings();
     check('installation : 4 mentions par défaut', 4 === count($settings['mentions']));
     check('installation : texte FR et EN', "Texte rédigé avec l'aide de l'intelligence artificielle, relu par notre équipe." === $settings['mentions'][1]['text'][1]

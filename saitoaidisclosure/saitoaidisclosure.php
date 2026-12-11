@@ -9,7 +9,8 @@
  * - Mention par produit, page CMS, catégorie et par image produit.
  * - Étiquette sur les images signalées, partout où elles s'affichent.
  * - JSON-LD digitalSourceType, détection IPTC / C2PA à l'ajout d'image.
- * - Registre IA (Catalogue > Registre IA) avec export CSV.
+ * - Registre IA (Personnaliser > Saito > Registre IA) avec export CSV.
+ * - Menu Saito du back-office, commun aux modules Saito (saitohub/).
  *
  * @author    Troteseil Lucas
  * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
@@ -21,6 +22,7 @@ if (!defined('_PS_VERSION_')) {
 
 require_once __DIR__ . '/classes/SaitoAidCore.php';
 require_once __DIR__ . '/classes/SaitoAidAssignment.php';
+require_once __DIR__ . '/saitohub/load.php';
 
 use PrestaShop\PrestaShop\Core\Module\WidgetInterface;
 
@@ -69,7 +71,7 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
     {
         $this->name = 'saitoaidisclosure';
         $this->tab = 'front_office_features';
-        $this->version = '0.1.3';
+        $this->version = '0.2.0';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -100,11 +102,14 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
             $this->saveSettings($this->installSettings());
         }
 
-        return $this->installTab();
+        return $this->installSaitoMenu();
     }
 
     public function uninstall()
     {
+        // Avant parent::uninstall() : le menu Saito passe à un autre module Saito.
+        $hub = saito_hub();
+        $hub::uninstall($this);
         $this->uninstallTab();
         Configuration::deleteByName(self::CONFIG_KEY);
         SaitoAidAssignment::dropTable();
@@ -135,26 +140,47 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
     }
 
     /**
-     * Onglet Catalogue > Registre IA.
+     * Menu Saito du back-office (Personnaliser > Saito) : réglages du module
+     * et Registre IA. Commun aux modules Saito, voir saitohub/.
      *
      * @return bool
      */
-    private function installTab()
+    public function installSaitoMenu()
     {
-        if (Tab::getIdFromClassName(self::REGISTRY_TAB)) {
-            return true;
-        }
-        $tab = new Tab();
-        $tab->class_name = self::REGISTRY_TAB;
-        $tab->module = $this->name;
-        $tab->active = 1;
-        $tab->id_parent = (int) Tab::getIdFromClassName('AdminCatalog');
-        $tab->name = [];
-        foreach (Language::getLanguages(false) as $lang) {
-            $tab->name[(int) $lang['id_lang']] = 'en' === $lang['iso_code'] ? 'AI register' : 'Registre IA';
-        }
+        $hub = saito_hub();
 
-        return (bool) $tab->add();
+        return $hub::install($this, [
+            'AdminSaitoAiDisclosure' => ['fr' => 'Saito AI Disclosure', 'en' => 'Saito AI Disclosure'],
+            self::REGISTRY_TAB => ['fr' => 'Registre IA', 'en' => 'AI register'],
+        ]);
+    }
+
+    public function hookDisplayBackOfficeHeader()
+    {
+        $hub = saito_hub();
+
+        return $hub::backOfficeHeader();
+    }
+
+    public function enable($force_all = false)
+    {
+        if (!parent::enable($force_all)) {
+            return false;
+        }
+        // Le menu Saito, masqué avec un module Saito désactivé, revient.
+        $hub = saito_hub();
+
+        return $hub::enable($this);
+    }
+
+    public function disable($force_all = false)
+    {
+        // Avant parent::disable() (qui masque les onglets du module) : le
+        // menu Saito passe à un autre module Saito actif, s'il y en a un.
+        $hub = saito_hub();
+        $hub::disable($this);
+
+        return parent::disable($force_all);
     }
 
     private function uninstallTab()

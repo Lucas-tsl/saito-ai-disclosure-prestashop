@@ -20,7 +20,7 @@ Compatible PrestaShop 1.7.6 à 8.x, PHP 7.1 à 8.3.
   - `{widget name='saitoaidisclosure'}` : mention du contenu de la page ;
   - `{widget name='saitoaidisclosure' entity='product' id=12}` : d'un contenu donné (`product`, `image`, `cms`, `category`) ;
   - `{widget name='saitoaidisclosure' mention='ai_generated'}` : mention fixe.
-- **Registre IA** (Catalogue > Registre IA) : tous les contenus et images signalés, avec la mention, la date et l'origine (manuelle ou détectée), filtres, compteurs et export CSV (séparateur `;`, ouvrable dans Excel).
+- **Registre IA** (Personnaliser > Saito > Registre IA) : tous les contenus et images signalés, avec la mention, la date et l'origine (manuelle ou détectée), filtres, compteurs et export CSV (séparateur `;`, ouvrable dans Excel).
 - **Métadonnées pour les machines** : chaque mention déclare un type de source IPTC / schema.org (`digitalSourceType` : généré par IA, modifié ou complété par IA, amélioré par un algorithme), publié en JSON-LD (`<script id="saito-ai-disclosure-jsonld">`).
 - **Détection à l'envoi d'image** : une image produit qui porte des métadonnées IA (IPTC Digital Source Type en XMP, manifeste C2PA / Content Credentials) reçoit automatiquement la mention réglée. Le fichier est lu au moment de l'envoi, car PrestaShop ré-encode ensuite l'original et efface ses métadonnées.
 
@@ -33,6 +33,19 @@ Icônes de l'UE : libres d'utilisation sans attribution (voir `saitoaidisclosure
 3. Configurer les mentions, puis les choisir sur les produits, images, pages CMS et catégories.
 
 Si la boutique utilise un cache de pages, le vider après un changement de réglages.
+
+## Menu Saito du back-office
+
+Le module ajoute le menu **Personnaliser > Saito**, commun aux modules Saito pour PrestaShop
+(Saito Navi, Saito AI Disclosure, Saito Cache, Saito Top Bar) :
+
+- **Tableau de bord** : les modules Saito, installés ou non, avec leur version et un lien vers leurs réglages ;
+- **Saito AI Disclosure** (réglages) et **Registre IA** ;
+- **Documentation** : chaque module, sa description et un lien vers sa page sur lucas-troteseil.fr/saito.
+
+Le menu est embarqué dans chaque module (dossier `saitohub/`, copie du dépôt
+[saito-hub](https://github.com/Lucas-tsl/saito-hub)). Il reste en place tant qu'un module Saito
+est installé : si le module qui le porte est désinstallé ou désactivé, un autre module Saito le reprend.
 
 ## Différences avec la version WordPress
 
