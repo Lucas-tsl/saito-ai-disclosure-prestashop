@@ -1,6 +1,6 @@
 <?php
 /**
- * Catalogue > Registre IA : tous les contenus et images signalés, avec la
+ * Saito > Registre IA : tous les contenus et images signalés, avec la
  * mention, la date et l'origine (manuelle ou détectée), filtres, compteurs
  * et export CSV. Portage de includes/registry.php du plugin WordPress.
  *
