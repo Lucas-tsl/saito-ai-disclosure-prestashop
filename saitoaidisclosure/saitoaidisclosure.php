@@ -71,7 +71,7 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
     {
         $this->name = 'saitoaidisclosure';
         $this->tab = 'front_office_features';
-        $this->version = '0.2.0';
+        $this->version = '0.2.1';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
