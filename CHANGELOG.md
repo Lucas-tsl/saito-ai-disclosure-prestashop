@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.3]
+
+### Modifié
+- Icône et logo Saito en vert. Saito Hub 1.0.3.
+
 ## [0.2.2]
 
 ### Corrigé
