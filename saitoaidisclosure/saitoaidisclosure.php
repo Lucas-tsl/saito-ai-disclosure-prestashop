@@ -80,7 +80,7 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
 
         $this->displayName = $this->l('Saito AI Disclosure');
         $this->description = $this->l('Signalez les textes et images générés ou modifiés par intelligence artificielle : mentions réglables, choix par produit, page CMS, catégorie ou image, icônes officielles de l\'UE, JSON-LD et registre IA.');
-        $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
+        $this->ps_versions_compliancy = ['min' => '1.7.5.0', 'max' => _PS_VERSION_];
         $this->confirmUninstall = $this->l('Les mentions posées sur vos contenus et le registre IA seront supprimés. Continuer ?');
     }
 
