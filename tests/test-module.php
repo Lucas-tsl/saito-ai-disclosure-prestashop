@@ -28,7 +28,7 @@ namespace {
     define('_MYSQL_ENGINE_', 'InnoDB');
     define('_PS_MODULE_DIR_', dirname(__DIR__) . '/');
     $imgDir = sys_get_temp_dir() . '/saitoaid-img-' . getmypid() . '/';
-    define('_PS_PROD_IMG_DIR_', $imgDir);
+    define('_PS_PRODUCT_IMG_DIR_', $imgDir);
 
     /* ---------------- Fausses classes PrestaShop ---------------- */
 
@@ -556,6 +556,10 @@ namespace {
     ksort($tabs);
     $menu = Tab::getIdFromClassName('AdminSaito');
     check('menu Saito : onglets créés', ['AdminSaito', 'AdminSaitoAiDisclosure', 'AdminSaitoAiDisclosureRegistry', 'AdminSaitoDashboard', 'AdminSaitoDocs'] === array_keys($tabs));
+    // PrestaShop 9 a retiré l() des contrôleurs d'administration (erreur 500).
+    foreach (glob(dirname(__DIR__) . '/saitoaidisclosure/controllers/admin/*.php') as $file) {
+        check('PrestaShop 9 : pas de $this->l() dans ' . basename($file), false === strpos(file_get_contents($file), '$this->l('));
+    }
     check('menu Saito : Registre IA sous Saito', $menu > 0 && $menu === $tabs['AdminSaitoAiDisclosureRegistry']);
     check('menu Saito : logo (displayBackOfficeHeader)', $module->isRegisteredInHook('displayBackOfficeHeader'));
     $settings = $module->getSettings();
@@ -734,7 +738,7 @@ namespace {
 
     Image::$images[30] = [['id_image' => 301, 'cover' => 1], ['id_image' => 302, 'cover' => 0], ['id_image' => 303, 'cover' => 0]];
     foreach ([301 => 'xmp digitalsourcetype/trainedAlgorithmicMedia', 302 => 'jumb c2pa digitalsourcetype/compositeWithTrainedAlgorithmicMedia', 303 => 'JFIF rien'] as $id => $content) {
-        $dir = _PS_PROD_IMG_DIR_ . implode('/', str_split((string) $id));
+        $dir = _PS_PRODUCT_IMG_DIR_ . implode('/', str_split((string) $id));
         @mkdir($dir, 0777, true);
         file_put_contents($dir . '/' . $id . '.jpg', $content);
     }
@@ -763,11 +767,11 @@ namespace {
     check('uninstall()', true === $front->uninstall() && false === Configuration::get(SaitoAiDisclosure::CONFIG_KEY));
 
     // Nettoyage des images de test.
-    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(_PS_PROD_IMG_DIR_, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(_PS_PRODUCT_IMG_DIR_, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
     foreach ($it as $f) {
         $f->isDir() ? rmdir($f->getPathname()) : unlink($f->getPathname());
     }
-    rmdir(_PS_PROD_IMG_DIR_);
+    rmdir(_PS_PRODUCT_IMG_DIR_);
 
     echo "$count vérifications, $failures échec(s).\n";
     exit($failures ? 1 : 0);

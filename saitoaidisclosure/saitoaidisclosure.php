@@ -1010,7 +1010,8 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
         if (!Validate::isLoadedObject($image)) {
             return '';
         }
-        $base = _PS_PROD_IMG_DIR_ . $image->getImgPath();
+        // _PS_PROD_IMG_DIR_ n'existe plus sur PrestaShop 9, l'autre pas avant 1.7.8.1.
+        $base = (defined('_PS_PRODUCT_IMG_DIR_') ? _PS_PRODUCT_IMG_DIR_ : _PS_PROD_IMG_DIR_) . $image->getImgPath();
         $files = array_merge($extraFiles, [$base . '.' . $image->image_format, $base . '.jpg']);
         $found = ['source' => '', 'c2pa' => false];
         foreach (array_unique($files) as $file) {
