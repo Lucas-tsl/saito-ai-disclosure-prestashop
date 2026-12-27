@@ -4,6 +4,7 @@
 
 ### Modifié
 - Icône et logo Saito en vert. Saito Hub 1.0.3.
+- Installation possible dès PrestaShop 1.7.5 (sans le champ des pages CMS et des catégories).
 
 ### Corrigé
 - **Registre IA** : erreur 500 sur PrestaShop 9, où les contrôleurs d'administration n'ont plus de méthode `l()`. Les textes passent par celle du module.
