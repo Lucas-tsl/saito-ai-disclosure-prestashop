@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.4]
+
+### Corrigé
+- Tableau de bord Saito : sur PrestaShop 8, l'icône des boutons Réglages et Télécharger ne colle plus au texte. Saito Hub 1.0.4.
+
 ## [0.2.3]
 
 ### Modifié
