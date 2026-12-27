@@ -2,7 +2,7 @@
 
 Module PrestaShop de la famille Saito : signale aux visiteurs les textes et images générés ou modifiés par intelligence artificielle. Portage du plugin WordPress [saito-ai-disclosure](https://github.com/Lucas-tsl/saito-ai-disclosure).
 
-Compatible PrestaShop 1.7.6 à 8.x, PHP 7.1 à 8.3.
+Compatible PrestaShop 1.7.5 à 9.x, PHP 7.1 à 8.5. Sur 1.7.5, le champ « Mention IA » des pages CMS et des catégories n'existe pas (formulaires absents avant 1.7.6) ; produits et images fonctionnent.
 
 📖 **Documentation, captures et téléchargement : [lucas-troteseil.fr/saito/saito-ai-disclosure](https://lucas-troteseil.fr/saito/saito-ai-disclosure)**  
 📝 Article : [Signaler les contenus générés par IA : ce que dit l'article 50 de l'AI Act](https://lucas-troteseil.fr/blog/mention-ia-article-50-ai-act-saito-ai-disclosure)

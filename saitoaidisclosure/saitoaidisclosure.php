@@ -80,7 +80,7 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
 
         $this->displayName = $this->l('Saito AI Disclosure');
         $this->description = $this->l('Signalez les textes et images générés ou modifiés par intelligence artificielle : mentions réglables, choix par produit, page CMS, catégorie ou image, icônes officielles de l\'UE, JSON-LD et registre IA.');
-        $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
+        $this->ps_versions_compliancy = ['min' => '1.7.5.0', 'max' => _PS_VERSION_];
         $this->confirmUninstall = $this->l('Les mentions posées sur vos contenus et le registre IA seront supprimés. Continuer ?');
     }
 
@@ -1010,7 +1010,8 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
         if (!Validate::isLoadedObject($image)) {
             return '';
         }
-        $base = _PS_PROD_IMG_DIR_ . $image->getImgPath();
+        // _PS_PROD_IMG_DIR_ n'existe plus sur PrestaShop 9, l'autre pas avant 1.7.8.1.
+        $base = (defined('_PS_PRODUCT_IMG_DIR_') ? _PS_PRODUCT_IMG_DIR_ : _PS_PROD_IMG_DIR_) . $image->getImgPath();
         $files = array_merge($extraFiles, [$base . '.' . $image->image_format, $base . '.jpg']);
         $found = ['source' => '', 'c2pa' => false];
         foreach (array_unique($files) as $file) {
