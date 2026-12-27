@@ -25,7 +25,7 @@ class AdminSaitoAiDisclosureRegistryController extends ModuleAdminController
     {
         $this->bootstrap = true;
         parent::__construct();
-        $this->meta_title = $this->l('Registre IA');
+        $this->meta_title = $this->module->l('Registre IA', 'AdminSaitoAiDisclosureRegistryController');
     }
 
     /**
@@ -46,10 +46,10 @@ class AdminSaitoAiDisclosureRegistryController extends ModuleAdminController
     private function typeLabels()
     {
         return [
-            'product' => $this->l('Produit'),
-            'image' => $this->l('Image produit'),
-            'cms' => $this->l('Page CMS'),
-            'category' => $this->l('Catégorie'),
+            'product' => $this->module->l('Produit', 'AdminSaitoAiDisclosureRegistryController'),
+            'image' => $this->module->l('Image produit', 'AdminSaitoAiDisclosureRegistryController'),
+            'cms' => $this->module->l('Page CMS', 'AdminSaitoAiDisclosureRegistryController'),
+            'category' => $this->module->l('Catégorie', 'AdminSaitoAiDisclosureRegistryController'),
         ];
     }
 
@@ -59,9 +59,9 @@ class AdminSaitoAiDisclosureRegistryController extends ModuleAdminController
     private function originLabels()
     {
         return [
-            'manual' => $this->l('Manuelle'),
-            'iptc' => $this->l('Détectée (IPTC)'),
-            'c2pa' => $this->l('Détectée (C2PA)'),
+            'manual' => $this->module->l('Manuelle', 'AdminSaitoAiDisclosureRegistryController'),
+            'iptc' => $this->module->l('Détectée (IPTC)', 'AdminSaitoAiDisclosureRegistryController'),
+            'c2pa' => $this->module->l('Détectée (C2PA)', 'AdminSaitoAiDisclosureRegistryController'),
         ];
     }
 
@@ -145,17 +145,17 @@ class AdminSaitoAiDisclosureRegistryController extends ModuleAdminController
                 break;
             case 'image':
                 $idProduct = (int) Db::getInstance()->getValue('SELECT `id_product` FROM `' . _DB_PREFIX_ . 'image` WHERE `id_image` = ' . $id);
-                $name = $idProduct ? sprintf($this->l('Image n° %1$d de « %2$s »'), $id, Product::getProductName($idProduct, null, $idLang)) : sprintf($this->l('Image n° %d (supprimée)'), $id);
+                $name = $idProduct ? sprintf($this->module->l('Image n° %1$d de « %2$s »', 'AdminSaitoAiDisclosureRegistryController'), $id, Product::getProductName($idProduct, null, $idLang)) : sprintf($this->module->l('Image n° %d (supprimée)', 'AdminSaitoAiDisclosureRegistryController'), $id);
                 $edit = $idProduct ? $link->getAdminLink('AdminProducts', true, ['id_product' => $idProduct], ['id_product' => $idProduct, 'updateproduct' => 1]) : '';
                 break;
             case 'cms':
                 $cms = new CMS($id, $idLang);
-                $name = Validate::isLoadedObject($cms) ? (string) $cms->meta_title : sprintf($this->l('Page n° %d (supprimée)'), $id);
+                $name = Validate::isLoadedObject($cms) ? (string) $cms->meta_title : sprintf($this->module->l('Page n° %d (supprimée)', 'AdminSaitoAiDisclosureRegistryController'), $id);
                 $edit = $link->getAdminLink('AdminCmsContent', true, ['cmsPageId' => $id], ['id_cms' => $id, 'updatecms' => 1]);
                 break;
             case 'category':
                 $category = new Category($id, $idLang);
-                $name = Validate::isLoadedObject($category) ? (string) $category->name : sprintf($this->l('Catégorie n° %d (supprimée)'), $id);
+                $name = Validate::isLoadedObject($category) ? (string) $category->name : sprintf($this->module->l('Catégorie n° %d (supprimée)', 'AdminSaitoAiDisclosureRegistryController'), $id);
                 $edit = $link->getAdminLink('AdminCategories', true, ['categoryId' => $id], ['id_category' => $id, 'updatecategory' => 1]);
                 break;
         }
@@ -169,7 +169,7 @@ class AdminSaitoAiDisclosureRegistryController extends ModuleAdminController
             'id' => $id,
             'name' => '' !== $name ? $name : '#' . $id,
             'edit' => $edit,
-            'mention' => $mention ? $mention['label'] : sprintf($this->l('%s (mention supprimée)'), $row['mention_key']),
+            'mention' => $mention ? $mention['label'] : sprintf($this->module->l('%s (mention supprimée)', 'AdminSaitoAiDisclosureRegistryController'), $row['mention_key']),
             'origin' => isset($origins[$row['origin']]) ? $origins[$row['origin']] : $row['origin'],
             'date' => $row['date_upd'],
         ];
@@ -178,7 +178,7 @@ class AdminSaitoAiDisclosureRegistryController extends ModuleAdminController
     private function exportCsv()
     {
         $rows = [[
-            $this->l('Type'), $this->l('ID'), $this->l('Contenu'), $this->l('Mention'), $this->l('Origine'), $this->l('Date'),
+            $this->module->l('Type', 'AdminSaitoAiDisclosureRegistryController'), $this->module->l('ID', 'AdminSaitoAiDisclosureRegistryController'), $this->module->l('Contenu', 'AdminSaitoAiDisclosureRegistryController'), $this->module->l('Mention', 'AdminSaitoAiDisclosureRegistryController'), $this->module->l('Origine', 'AdminSaitoAiDisclosureRegistryController'), $this->module->l('Date', 'AdminSaitoAiDisclosureRegistryController'),
         ]];
         foreach (SaitoAidAssignment::search($this->filters(), 0) as $row) {
             $item = $this->describe($row);
@@ -213,7 +213,7 @@ class AdminSaitoAiDisclosureRegistryController extends ModuleAdminController
         $total = (int) Db::getInstance()->getValue('SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'image`');
         $done = min($total, $offset + count($ids));
         $this->confirmations[] = sprintf(
-            $this->l('Images analysées : %1$d sur %2$d. Mentions posées dans ce lot : %3$d.'),
+            $this->module->l('Images analysées : %1$d sur %2$d. Mentions posées dans ce lot : %3$d.', 'AdminSaitoAiDisclosureRegistryController'),
             $done,
             $total,
             $found
