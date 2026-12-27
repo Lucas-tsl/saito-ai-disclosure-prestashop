@@ -8,14 +8,13 @@
   <div class="panel-heading">
     <i class="icon-list"></i> {l s='Registre IA' mod='saitoaidisclosure'}
     <span class="badge">{$saitoaid_total|intval}</span>
-    <span class="panel-heading-action">
-      {* btn-group : sans lui, le thème empile les boutons au même endroit. *}
-      <span class="btn-group">
-        <a class="btn btn-default" href="{$saitoaid_export_url|escape:'html':'UTF-8'}"><i class="icon-download"></i> {l s='Exporter en CSV' mod='saitoaidisclosure'}</a>
-        <a class="btn btn-default" href="{$saitoaid_config_url|escape:'html':'UTF-8'}"><i class="icon-cogs"></i> {l s='Mentions' mod='saitoaidisclosure'}</a>
-      </span>
-    </span>
   </div>
+  {* Pas de panel-heading-action : selon la version de PrestaShop, le thème y
+     superpose les boutons ou les fait déborder. *}
+  <p class="text-right">
+    <a class="btn btn-default" href="{$saitoaid_export_url|escape:'html':'UTF-8'}"><i class="icon-download"></i> {l s='Exporter en CSV' mod='saitoaidisclosure'}</a>
+    <a class="btn btn-default" href="{$saitoaid_config_url|escape:'html':'UTF-8'}"><i class="icon-cogs"></i> {l s='Mentions' mod='saitoaidisclosure'}</a>
+  </p>
 
   {if $saitoaid_counts}
     <p>
