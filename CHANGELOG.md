@@ -1,5 +1,10 @@
 # Changelog
 
+## [Non publié]
+
+### Modifié
+- Nouvelle identité Saito : logo, icône du module et icône du menu. Saito Hub 1.0.5.
+
 ## [0.2.4]
 
 ### Corrigé
