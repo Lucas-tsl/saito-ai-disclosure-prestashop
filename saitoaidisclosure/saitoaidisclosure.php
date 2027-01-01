@@ -119,7 +119,7 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
 
     /**
      * Réglages par défaut avec les textes des mentions par langue installée
-     * (texte de la langue s'il existe, français sinon).
+     * (anglais pour les langues anglaises, français sinon).
      *
      * @return array
      */
@@ -130,8 +130,9 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
             $texts = [];
             foreach (Language::getLanguages(false) as $lang) {
                 $iso = strtolower($lang['iso_code']);
-                $texts[(int) $lang['id_lang']] = isset($mention['text'][$iso]) ? $mention['text'][$iso] : $mention['text']['fr'];
+                $texts[(int) $lang['id_lang']] = $mention['text'][in_array($iso, ['en', 'gb'], true) ? 'en' : 'fr'];
             }
+            $mention['label'] = $this->l($mention['label']);
             $mention['text'] = $texts;
             $settings['mentions'][] = $mention;
         }
@@ -309,16 +310,37 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
             'saitoaid_mentions' => $mentions,
             'saitoaid_languages' => Language::getLanguages(false),
             'saitoaid_default_lang' => (int) Configuration::get('PS_LANG_DEFAULT'),
-            'saitoaid_eu_icons' => SaitoAidCore::euIcons(),
-            'saitoaid_variants' => SaitoAidCore::variantChoices(),
-            'saitoaid_sources' => SaitoAidCore::sourceTypes(),
-            'saitoaid_product_hooks' => SaitoAidCore::productHooks(),
+            'saitoaid_eu_icons' => $this->translateLabels(SaitoAidCore::euIcons()),
+            'saitoaid_variants' => $this->translateLabels(SaitoAidCore::variantChoices()),
+            'saitoaid_sources' => $this->translateLabels(SaitoAidCore::sourceTypes()),
+            'saitoaid_product_hooks' => $this->translateLabels(SaitoAidCore::productHooks()),
             'saitoaid_action' => $this->context->link->getAdminLink('AdminModules', true, [], ['configure' => $this->name]),
             'saitoaid_registry_url' => $this->context->link->getAdminLink(self::REGISTRY_TAB),
             'saitoaid_icon_base' => $this->_path . 'views/img/eu/',
         ]);
 
         return $output . $this->display(__FILE__, 'views/templates/admin/configure.tpl');
+    }
+
+    /**
+     * Libellés de SaitoAidCore dans la langue du back-office (traductions :
+     * translations/, vérifiées par tests/test-translations.php).
+     *
+     * @param array $items clé => libellé, ou clé => ['label' => libellé, …]
+     *
+     * @return array
+     */
+    private function translateLabels(array $items)
+    {
+        foreach ($items as $key => $item) {
+            if (is_array($item)) {
+                $items[$key]['label'] = $this->l($item['label']);
+            } else {
+                $items[$key] = $this->l($item);
+            }
+        }
+
+        return $items;
     }
 
     /* ------------------------------------------------------------------

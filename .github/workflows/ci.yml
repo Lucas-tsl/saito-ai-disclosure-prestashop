@@ -23,6 +23,8 @@ jobs:
         run: find saitoaidisclosure tests -name "*.php" -print0 | xargs -0 -n1 php -l
       - name: Tests sans PrestaShop
         run: php tests/test-module.php
+      - name: Traduction anglaise complète
+        run: php tests/test-translations.php
 
   js:
     runs-on: ubuntu-latest
