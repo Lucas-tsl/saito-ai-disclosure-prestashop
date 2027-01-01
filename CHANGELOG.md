@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.6]
+
+### Ajouté
+- Module disponible en anglais (`en` et `gb`), menu Saito compris. Rien ne change en français. Saito Hub 1.0.6. Les mentions déjà enregistrées gardent leur langue.
+
 ## [0.2.5]
 
 ### Modifié
