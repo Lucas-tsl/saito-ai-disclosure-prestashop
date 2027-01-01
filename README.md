@@ -1,3 +1,5 @@
+![Saito AI Disclosure](.github/banner.png)
+
 # Saito AI Disclosure pour PrestaShop
 
 Module PrestaShop de la famille Saito : signale aux visiteurs les textes et images générés ou modifiés par intelligence artificielle. Portage du plugin WordPress [saito-ai-disclosure](https://github.com/Lucas-tsl/saito-ai-disclosure).
