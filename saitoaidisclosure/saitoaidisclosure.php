@@ -71,7 +71,7 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
     {
         $this->name = 'saitoaidisclosure';
         $this->tab = 'front_office_features';
-        $this->version = '0.2.6';
+        $this->version = '0.2.7';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -319,7 +319,9 @@ class SaitoAiDisclosure extends Module implements WidgetInterface
             'saitoaid_icon_base' => $this->_path . 'views/img/eu/',
         ]);
 
-        return $output . $this->display(__FILE__, 'views/templates/admin/configure.tpl');
+        $hub = saito_hub();
+
+        return $output . $this->display(__FILE__, 'views/templates/admin/configure.tpl') . $hub::supportLink();
     }
 
     /**
