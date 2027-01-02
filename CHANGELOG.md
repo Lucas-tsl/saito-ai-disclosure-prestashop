@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.7]
+
+### Ajouté
+- Lien « Offrir un café » en bas de l'écran de configuration, pour soutenir le développement. Saito Hub 1.0.7.
+
 ## [0.2.6]
 
 ### Ajouté
